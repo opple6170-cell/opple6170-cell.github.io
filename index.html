@@ -1,12 +1,246 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="km">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>វេបសាយរបស់ខ្ញុំ</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI ប្រចាំថ្ងៃ — មគ្គុទ្ទេសក៍ប្រើ AI ក្នុងជីវិតប្រចាំថ្ងៃ</title>
+<meta name="description" content="មគ្គុទ្ទេសក៍ភាសាខ្មែរសម្រាប់រៀនប្រើ AI ក្នុងជីវិតប្រចាំថ្ងៃ ជាមួយគំរូសំណួរ។" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--p:#4f46e5;--pd:#4338ca;--ink:#1e2038;--mu:#525870;--bg:#f8fafc;--bd:#e2e8f0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:"Noto Sans Khmer",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.c{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:30;background:#fffffff2;border-bottom:1px solid var(--bd)}
+.nav{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{color:var(--p);font-weight:700;font-size:1.15rem}
+.links{display:flex;gap:20px}
+.links a{font-size:.92rem;color:var(--mu);font-weight:500}
+.links a:hover{color:var(--p)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:10px;padding:10px 18px;font-size:.92rem;font-weight:600}
+.bp{background:var(--p);color:#fff}.bp:hover{background:var(--pd)}.bp:disabled{opacity:.6}
+.bo{background:#fff;border-color:#cbd5e1;color:var(--ink)}.bo:hover{background:var(--bg)}
+#mt{display:none;width:40px;height:40px;border-radius:8px;border:1px solid var(--bd);background:#fff;font-size:1.2rem}
+#mm{display:none;padding:10px 4%;background:#fff;border-top:1px solid var(--bd)}
+#mm.open{display:grid;gap:4px}#mm a{padding:8px}
+.hero{background:#fff;border-bottom:1px solid var(--bd);padding:52px 0}
+.kick{color:var(--p);font-weight:600;font-size:.85rem;margin:0}
+h1{font-size:clamp(1.8rem,4.2vw,2.7rem);line-height:1.4;margin:12px 0 16px;max-width:720px}
+.sub{color:var(--mu);max-width:640px;margin:0}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+section{padding:60px 0}
+.sf{background:#fff;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+h2{font-size:clamp(1.4rem,2.8vw,1.85rem);margin:0 0 10px}
+.intro{color:var(--mu);max-width:680px;margin:0 0 26px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.tint{background:var(--bg)}
+.card h3{margin:6px 0;font-size:1.1rem}.card p{margin:0;color:var(--mu);font-size:.95rem}
+.idx{color:var(--p);font-weight:700;font-size:.82rem}
+.tip{margin-top:12px;padding-top:10px;border-top:1px solid #f1f5f9;font-size:.88rem;font-weight:600;color:var(--p)}
+.fbox{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:26px}
+.fp{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.ff{margin-top:14px;background:#f1f5f9;border-radius:10px;padding:12px 16px;font-size:.92rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:4px}
+.tb{border:0;background:transparent;color:var(--mu);padding:7px 14px;border-radius:7px;font-size:.88rem;font-weight:600}
+.tb.on{background:var(--p);color:#fff}
+.si{width:min(100%,270px);padding:9px 12px;border-radius:10px;border:1px solid var(--bd)}
+.pv{margin:12px 0;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--bd);font-size:.93rem}
+.ca{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#cs{margin-top:14px;min-height:24px;font-weight:600;color:#065f46}
+.sb{display:grid;grid-template-columns:5fr 7fr;gap:20px}
+.fd{margin-bottom:12px}.fd label{display:block;font-size:.86rem;font-weight:600;margin-bottom:4px}
+.fd input,.fd textarea{width:100%;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font-size:.93rem}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+.nt{border-radius:10px;padding:11px 13px;font-size:.87rem;margin-top:10px}
+.warn{background:#fffbeb;border:1px solid #fcd34d;color:#78350f}
+.err{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
+#ans{white-space:pre-wrap;margin-top:12px}
+.st{width:100%;text-align:left;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-size:.92rem}
+.st:hover{border-color:#a5b4fc;background:#eef2ff}
+.rf{margin-top:16px;padding-top:12px;border-top:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:8px}
+.rb{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 12px;font-size:.84rem}
+.rb:hover{border-color:var(--p);color:var(--p)}
+footer{background:#0f172a;color:#cbd5e1;padding:26px 0;font-size:.9rem}
+@media(max-width:900px){.g3,.g4,.sb{grid-template-columns:1fr}}
+@media(max-width:760px){.links,.dk{display:none}#mt{display:inline-flex;align-items:center;justify-content:center}}
+</style>
 </head>
 <body>
-  <h1>សួស្តី!</h1>
-  <p>នេះជាវេបសាយដំបូងរបស់ខ្ញុំ</p>
+<header>
+<div class="c nav">
+<a class="logo" href="#">AI ប្រចាំថ្ងៃ</a>
+<nav class="links"><a href="#about">អំពី AI</a><a href="#uses">ការប្រើប្រាស់</a><a href="#prompts">គំរូសំណួរ</a><a href="#playground">សាកល្បង AI</a><a href="#safety">សុវត្ថិភាព</a></nav>
+<div><a href="#playground" class="btn bp dk">សាកល្បងសួរ AI</a><button id="mt" type="button" aria-label="ម៉ឺនុយ">☰</button></div>
+</div>
+<div id="mm"><a href="#about">អំពី AI</a><a href="#uses">ការប្រើប្រាស់</a><a href="#prompts">គំរូសំណួរ</a><a href="#playground">សាកល្បង AI</a><a href="#safety">សុវត្ថិភាព</a></div>
+</header>
+
+<main>
+<div class="hero"><div class="c">
+<p class="kick">មគ្គុទ្ទេសក៍សម្រាប់អ្នកចាប់ផ្តើម · ភាសាខ្មែរ</p>
+<h1>ប្រើ AI ឲ្យឆ្លាត ដើម្បីជួយជីវិតប្រចាំថ្ងៃ</h1>
+<p class="sub">រៀនពីរបៀបសួរសំណួរឲ្យច្បាស់ ប្រើ AI សម្រាប់ការងារ ការសិក្សា និងគំនិតថ្មីៗ ព្រមទាំងសាកល្បងសួរ AI ដោយមានការប្រុងប្រយ័ត្ន។</p>
+<div class="act"><a href="#about" class="btn bp">ចាប់ផ្តើមរៀន →</a><a href="#playground" class="btn bo">សាកល្បងសួរ AI</a></div>
+</div></div>
+
+<section id="about"><div class="c">
+<h2>AI ជាអ្វី?</h2>
+<p class="intro">AI ជាបច្ចេកវិទ្យាដែលអាចជួយឆ្លើយសំណួរ សរសេរអត្ថបទ សង្ខេបព័ត៌មាន និងបង្កើតគំនិត។ វាជាជំនួយការ ប៉ុន្តែមិនតែងតែឆ្លើយត្រឹមត្រូវទេ។</p>
+<div class="g3" id="steps"></div>
+</div></section>
+
+<section id="uses" class="sf"><div class="c">
+<h2>ប្រើ AI ធ្វើអ្វីបានខ្លះ?</h2>
+<p class="intro">ឧទាហរណ៍ងាយៗដែលអ្នកអាចសាកល្បងបានរាល់ថ្ងៃ។</p>
+<div class="g3">
+<div class="card tint"><div><span class="idx">ផ្នែក ០១</span><h3>ការសិក្សា</h3><p>ពន្យល់មេរៀន បង្កើតលំហាត់ ឬរៀបចំផែនការរៀន។</p></div><div class="ca"><button type="button" class="btn bo uc" data-p="សូមពន្យល់ពីប្រភាគសម្រាប់សិស្សចាប់ផ្តើម ដោយប្រើភាសាងាយៗ និងឧទាហរណ៍ ៣។">សាកល្បងគំរូនេះ</button></div></div>
+<div class="card tint"><div><span class="idx">ផ្នែក ០២</span><h3>ការងារ</h3><p>ព្រាងអ៊ីមែល រៀបចំគំនិត និងសង្ខេបឯកសារដែលមិនសម្ងាត់។</p></div><div class="ca"><button type="button" class="btn bo uc" data-p="សូមជួយព្រាងអ៊ីមែលសុំការណាត់ជួបការងារ ដោយប្រើភាសាគួរសម និងខ្លី។">សាកល្បងគំរូនេះ</button></div></div>
+<div class="card tint"><div><span class="idx">ផ្នែក ០៣</span><h3>ជីវិតប្រចាំថ្ងៃ</h3><p>គិតមុខម្ហូប រៀបចំបញ្ជីទិញទំនិញ ឬផែនការប្រចាំសប្តាហ៍។</p></div><div class="ca"><button type="button" class="btn bo uc" data-p="ខ្ញុំមានស៊ុត ប៉េងប៉ោះ និងបន្លែ។ សូមណែនាំមុខម្ហូបងាយៗ ៣ មុខ និងរបៀបធ្វើដោយសង្ខេប។">សាកល្បងគំរូនេះ</button></div></div>
+</div>
+</div></section>
+
+<section id="prompts"><div class="c">
+<h2>របៀបសរសេរសំណួរល្អ</h2>
+<p class="intro">សំណួរដែលអ្នកផ្តល់ឲ្យ AI ហៅថា «Prompt»។ សាកប្រើរូបមន្ត ៤ ចំណុចខាងក្រោម៖</p>
+<div class="fbox">
+<div class="bar" style="margin-bottom:0">
+<h3 style="margin:0">កិច្ចការ + បរិបទ + តម្រូវការ + ទម្រង់ចម្លើយ</h3>
+<button type="button" id="lf" class="btn bo" style="color:var(--p);border-color:var(--p)">ផ្សំសំណួរតាមរូបមន្តនេះ</button>
+</div>
+<div class="g4" style="margin-top:14px">
+<div class="fp"><div class="idx">១. កិច្ចការ</div><b>«ជួយរៀបចំផែនការរៀនភាសាអង់គ្លេស»</b></div>
+<div class="fp"><div class="idx">២. បរិបទ</div><b>«សម្រាប់អ្នកចាប់ផ្តើម»</b></div>
+<div class="fp"><div class="idx">៣. តម្រូវការ</div><b>«៣០ នាទីក្នុងមួយថ្ងៃ»</b></div>
+<div class="fp"><div class="idx">៤. ទម្រង់ចម្លើយ</div><b>«ជាតារាងសម្រាប់ ៧ ថ្ងៃ»</b></div>
+</div>
+<div class="ff"><b>ឧទាហរណ៍ពេញលេញ៖</b> «ជួយរៀបចំផែនការរៀនភាសាអង់គ្លេស សម្រាប់អ្នកចាប់ផ្តើម ៣០ នាទីក្នុងមួយថ្ងៃ ជាតារាងសម្រាប់ ៧ ថ្ងៃ។»</div>
+</div>
+<div class="bar">
+<div class="tabs">
+<button type="button" class="tb on" data-cat="all">ទាំងអស់</button>
+<button type="button" class="tb" data-cat="study">ការសិក្សា</button>
+<button type="button" class="tb" data-cat="work">ការងារ</button>
+<button type="button" class="tb" data-cat="daily">ជីវិតប្រចាំថ្ងៃ</button>
+</div>
+<input id="ts" class="si" type="search" placeholder="ស្វែងរកគំរូសំណួរ..." />
+</div>
+<div class="g3" id="tg"></div>
+<p id="cs" role="status"></p>
+</div></section>
+
+<section id="playground" class="sf"><div class="c">
+<div class="bar">
+<div><h2>សាកល្បងសួរ AI ដោយផ្ទាល់</h2><p class="intro" style="margin:0">សរសេរសំណួរ ឬផ្សំតាមរូបមន្ត ៤ ចំណុច រួចផ្ញើទៅ AI។</p></div>
+<div class="tabs"><button type="button" id="md" class="tb on">សរសេរផ្ទាល់</button><button type="button" id="mf" class="tb">ផ្សំតាមរូបមន្ត</button></div>
+</div>
+<div class="sb">
+<form id="af" class="card tint"><div>
+<div id="dp" class="fd"><label for="dpr">សំណួររបស់អ្នកទៅកាន់ AI</label><textarea id="dpr" rows="6" placeholder="ឧទាហរណ៍៖ សូមពន្យល់ពីប្រភាគសម្រាប់សិស្សចាប់ផ្តើម..."></textarea></div>
+<div id="fpn" style="display:none">
+<div class="fd"><label>១. កិច្ចការ</label><input id="f1" value="ជួយរៀបចំផែនការរៀនភាសាអង់គ្លេស" /></div>
+<div class="fd"><label>២. បរិបទ</label><input id="f2" value="សម្រាប់អ្នកចាប់ផ្តើម" /></div>
+<div class="fd"><label>៣. តម្រូវការ</label><input id="f3" value="៣០ នាទីក្នុងមួយថ្ងៃ" /></div>
+<div class="fd"><label>៤. ទម្រង់ចម្លើយ</label><input id="f4" value="ជាតារាងសម្រាប់ ៧ ថ្ងៃ" /></div>
+</div>
+<div class="fd"><label for="key">API key របស់អ្នក (Anthropic)</label><input id="key" type="password" autocomplete="off" placeholder="sk-ant-..." /></div>
+<div class="nt warn">key ត្រូវបានប្រើតែក្នុង browser របស់អ្នក មិនរក្សាទុក ហើយមិនត្រូវដាក់ក្នុងកូដទេ។ ប្រើ key ដែលមានកំណត់ចំណាយ។</div>
+</div>
+<button id="sendb" type="submit" class="btn bp" style="margin-top:14px">ផ្ញើទៅ AI</button>
+</form>
+<div class="card">
+<div><h3 style="margin-top:0">ចម្លើយពី AI</h3>
+<div id="ans" class="pv" style="margin-top:0">ចម្លើយនឹងបង្ហាញនៅទីនេះ។ ឬសាកល្បងគំរូខាងក្រោម៖</div>
+<div id="stw" style="margin-top:12px"></div></div>
+<div class="rf" id="rf"></div>
+</div>
+</div>
+</div></section>
+
+<section id="safety"><div class="c">
+<h2>ប្រើ AI ដោយសុវត្ថិភាព</h2>
+<p class="intro">AI មានប្រយោជន៍ ប៉ុន្តែត្រូវប្រើដោយប្រុងប្រយ័ត្ន។</p>
+<div class="g3">
+<div class="card"><div><h3>ពិនិត្យចម្លើយ</h3><p>AI អាចឆ្លើយខុស។ ពិនិត្យព័ត៌មានសំខាន់ៗ ជាមួយប្រភពដែលទុកចិត្តបាន។</p></div></div>
+<div class="card"><div><h3>ការពារព័ត៌មានផ្ទាល់ខ្លួន</h3><p>កុំផ្ញើពាក្យសម្ងាត់ លេខកាត ឬឯកសារសម្ងាត់ទៅ AI។</p></div></div>
+<div class="card"><div><h3>កុំជឿទាំងស្រុង</h3><p>រឿងសុខភាព ច្បាប់ និងលុយ ត្រូវសួរអ្នកជំនាញជាមុនសិន។</p></div></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="c">© AI ប្រចាំថ្ងៃ · មគ្គុទ្ទេសក៍ភាសាខ្មែរសម្រាប់អ្នកចាប់ផ្តើម</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const steps=[
+["០១","សរសេរឲ្យច្បាស់","ប្រាប់ AI ថាអ្នកចង់បានអ្វី សម្រាប់នរណា និងក្នុងស្ថានភាពអ្វី។","គន្លឹះ៖ សំណួរកាន់តែលម្អិត ចម្លើយកាន់តែល្អ"],
+["០២","ពិនិត្យចម្លើយ","អានចម្លើយដោយប្រុងប្រយ័ត្ន ព្រោះ AI អាចខុស ឬបាត់ព័ត៌មាន។","គន្លឹះ៖ ផ្ទៀងផ្ទាត់ព័ត៌មានសំខាន់ៗ"],
+["០៣","សួរបន្ត","ប្រាប់ AI ឲ្យកែ ខ្លីជាង ងាយជាង ឬបន្ថែមឧទាហរណ៍។","គន្លឹះ៖ និយាយជាមួយវាបន្តិចម្តងៗ"]];
+$("#steps").innerHTML=steps.map(s=>`<div class="card"><div><span class="idx">ជំហាន ${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></div><div class="tip">${s[3]}</div></div>`).join("");
+
+const tpls=[
+["study","ពន្យល់មេរៀន","ពន្យល់ប្រធានបទឲ្យងាយយល់","សូមពន្យល់ពីវដ្តទឹកសម្រាប់សិស្សថ្នាក់ទី ៧ ដោយប្រើភាសាងាយៗ និងឧទាហរណ៍ ៣។"],
+["study","បង្កើតលំហាត់","បង្កើតសំណួរហ្វឹកហាត់","សូមបង្កើតលំហាត់គណិតវិទ្យាអំពីប្រភាគ ១០ សំណួរ ពីងាយទៅពិបាក ព្រមទាំងចម្លើយ។"],
+["work","ព្រាងអ៊ីមែល","សរសេរអ៊ីមែលគួរសម","សូមព្រាងអ៊ីមែលខ្លីមួយ ដើម្បីសុំពន្យារពេលប្រគល់ការងារ ២ ថ្ងៃ ដោយប្រើភាសាគួរសម។"],
+["work","សង្ខេបអត្ថបទ","សង្ខេបឲ្យខ្លី","ខ្ញុំនឹងបិទភ្ជាប់អត្ថបទមួយ។ សូមសង្ខេបជាចំណុចសំខាន់ ៥ ចំណុច។"],
+["daily","គិតមុខម្ហូប","ម្ហូបតាមវត្ថុធាតុដែលមាន","ខ្ញុំមានស៊ុត ប៉េងប៉ោះ និងបន្លែ។ សូមណែនាំមុខម្ហូបងាយៗ ៣ មុខ និងរបៀបធ្វើដោយសង្ខេប។"],
+["daily","ផែនការសប្តាហ៍","រៀបចំកាលវិភាគ","សូមជួយរៀបចំផែនការប្រចាំសប្តាហ៍ ដែលមានការងារ រៀន និងសម្រាក ជាតារាង ៧ ថ្ងៃ។"]];
+let cat="all";
+function render(){
+ const q=$("#ts").value.trim().toLowerCase();
+ const l=tpls.filter(t=>(cat=="all"||t[0]==cat)&&(t[1]+t[2]+t[3]).toLowerCase().includes(q));
+ $("#tg").innerHTML=l.length?l.map(t=>{const i=tpls.indexOf(t);return `<div class="card"><div><h3 style="margin-top:0">${t[1]}</h3><p>${t[2]}</p><div class="pv">${t[3]}</div></div><div class="ca"><button type="button" class="btn bo cp" data-i="${i}">ចម្លង</button><button type="button" class="btn bp tr" data-i="${i}">សាកល្បង</button></div></div>`}).join(""):"<p>រកមិនឃើញគំរូទេ។</p>";
+}
+render();
+$$(".tb[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;$$(".tb[data-cat]").forEach(x=>x.classList.toggle("on",x==b));render()});
+$("#ts").oninput=render;
+function goPlay(t){setDirect();$("#dpr").value=t;$("#playground").scrollIntoView();$("#dpr").focus()}
+$("#tg").onclick=async e=>{
+ const b=e.target.closest("button");if(!b)return;const t=tpls[b.dataset.i][3];
+ if(b.classList.contains("tr"))return goPlay(t);
+ try{await navigator.clipboard.writeText(t);$("#cs").textContent="បានចម្លងរួចរាល់ ✓";$("#cs").style.color="#065f46"}
+ catch(_){$("#cs").textContent="ចម្លងមិនបាន សូមចុចជាប់លើអត្ថបទដើម្បីចម្លង។";$("#cs").style.color="#78350f"}
+};
+$$(".uc").forEach(b=>b.onclick=()=>goPlay(b.dataset.p));
+$("#mt").onclick=()=>$("#mm").classList.toggle("open");
+$$("#mm a").forEach(a=>a.onclick=()=>$("#mm").classList.remove("open"));
+
+function setDirect(){$("#dp").style.display="";$("#fpn").style.display="none";$("#md").classList.add("on");$("#mf").classList.remove("on")}
+function setFormula(){$("#dp").style.display="none";$("#fpn").style.display="";$("#mf").classList.add("on");$("#md").classList.remove("on")}
+$("#md").onclick=setDirect;$("#mf").onclick=setFormula;
+const formula=()=>["f1","f2","f3","f4"].map(i=>$("#"+i).value.trim()).filter(Boolean).join(" ")+"។";
+$("#lf").onclick=()=>{setFormula();$("#playground").scrollIntoView()};
+const starters=["សូមពន្យល់ពី AI ឲ្យងាយយល់ដូចពន្យល់កុមារ។","សូមណែនាំវិធីរៀនឲ្យចាំបានយូរ ៥ ចំណុច។"];
+$("#stw").innerHTML=starters.map(s=>`<button type="button" class="st">${s}</button>`).join("");
+$("#stw").onclick=e=>{const b=e.target.closest(".st");if(b){setDirect();$("#dpr").value=b.textContent}};
+const refs=["ខ្លីជាងនេះ","ងាយយល់ជាងនេះ","បន្ថែមឧទាហរណ៍","ជាតារាង"];
+$("#rf").innerHTML=refs.map(r=>`<button type="button" class="rb">${r}</button>`).join("");
+let last="";
+$("#rf").onclick=e=>{const b=e.target.closest(".rb");if(!b||!last)return;setDirect();$("#dpr").value=`សូមកែចម្លើយខាងលើឲ្យ «${b.textContent}»៖\n\n${last}`}
+
+$("#af").onsubmit=async e=>{
+ e.preventDefault();
+ const prompt=($("#fpn").style.display==="none"?$("#dpr").value.trim():formula());
+ const key=$("#key").value.trim(),out=$("#ans"),btn=$("#sendb");
+ if(!prompt||prompt==="។"){out.textContent="សូមសរសេរសំណួរជាមុនសិន។";return}
+ if(!key){out.textContent="សូមបញ្ចូល API key របស់អ្នកជាមុនសិន។";return}
+ btn.disabled=true;out.textContent="កំពុងរង់ចាំចម្លើយ...";
+ try{
+  const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+   body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,system:"ឆ្លើយជាភាសាខ្មែរ ឲ្យងាយយល់ និងខ្លី។",messages:[{role:"user",content:prompt}]})});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error&&d.error.message||"មានបញ្ហា");
+  last=d.content.map(c=>c.text||"").join("");out.textContent=last;
+ }catch(err){out.textContent="កំហុស៖ "+err.message}
+ btn.disabled=false;
+};
+</script>
 </body>
-</html>
+                                                                                                                                                    </html>
